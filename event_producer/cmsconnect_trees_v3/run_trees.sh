@@ -1,4 +1,17 @@
 #!/bin/bash
+
+# The full log stays on the worker node; AFS gets the last lines. A failed job copies the full log to EOS.
+FULLLOG=$PWD/full.log; LOGOUT=root://eoscms.cern.ch//store/group/cmst3/group/deepjet/ScoutingAK15/logs_failed_v3/$(basename "$3" .root).log.gz
+exec 3>&2 > $FULLLOG 2>&1
+finish() {
+  rc=$?; set +ex
+  if [ $rc -eq 0 ]; then tail -n 20 $FULLLOG | cut -c1-300 >&3
+  else
+    tail -n 200 $FULLLOG | cut -c1-500 >&3; echo "exit code $rc, full log: $LOGOUT" >&3
+    gzip -c $FULLLOG > $FULLLOG.gz; xrdcp -s -f $FULLLOG.gz $LOGOUT >&3 2>&3
+  fi
+}
+trap finish EXIT
 # usage: run_trees.sh <scout|offline> "<file1;file2;...>" <EOS output file> [cmsRun options]
 set -e
 KIND=$1; FILES=$2; OUT=$3; shift 3

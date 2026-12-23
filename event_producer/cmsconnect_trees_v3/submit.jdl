@@ -12,7 +12,7 @@ use_x509userproxy = true
 +JobFlavour = "tomorrow"
 
 Log    = log/job.log_$(Cluster)
-Output = log/job.out_$(Cluster)-$(Process)
+Output     = /dev/null
 Error  = log/job.err_$(Cluster)-$(Process)
 
 should_transfer_files   = YES
