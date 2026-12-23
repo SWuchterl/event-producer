@@ -1,0 +1,54 @@
+Universe   = vanilla
+Executable = run_and_transfer.sh
+
+NEVENT = 100
+NEVENTLUMIBLOCK = 5
+NTHREAD = 1
+EOSPATH = root://eoscms.cern.ch//store/group/cmst3/group/deepjet/ScoutingAK15/2024MiniAOD_v3_test/$(PROCNAME)/MiniAODv6/miniv6_$(Cluster)-$(Process).root
+
+# test only; seed ranges 91001-91405 are not used by any production
+Arguments = $(JOBNUM) $(NEVENT) $(NEVENTLUMIBLOCK) $(NTHREAD) $(PROCNAME) $(BEGINSEED) $(EOSPATH)
+
+MY.SingularityImage = "/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el8:x86_64"
+request_cpus = 1
+request_memory = 2000
+use_x509userproxy = true
++AccountingGroup = "group_u_CMST3.all"
+
++JobFlavour = "tomorrow"
+
+Log        = log_v3test/job.log_$(Cluster)
+Output     = log_v3test/job.out_$(Cluster)-$(Process)
+Error      = log_v3test/job.err_$(Cluster)-$(Process)
+
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT_OR_EVICT
+transfer_output_files   = dummy.cc
+
+Queue JOBNUM, PROCNAME, BEGINSEED from (
+1 BulkGravitonToHHTo4QGluLTau_PT-100to340_MH-15to300 91000
+2 BulkGravitonToHHTo4QGluLTau_PT-100to340_MH-15to300 91000
+3 BulkGravitonToHHTo4QGluLTau_PT-100to340_MH-15to300 91000
+4 BulkGravitonToHHTo4QGluLTau_PT-100to340_MH-15to300 91000
+5 BulkGravitonToHHTo4QGluLTau_PT-100to340_MH-15to300 91000
+1 H3ToHpHmTo4Q_PT-100to340_MH-15to250 91100
+2 H3ToHpHmTo4Q_PT-100to340_MH-15to250 91100
+3 H3ToHpHmTo4Q_PT-100to340_MH-15to250 91100
+4 H3ToHpHmTo4Q_PT-100to340_MH-15to250 91100
+5 H3ToHpHmTo4Q_PT-100to340_MH-15to250 91100
+1 BulkGravitonToHHTo4QGluLTau_PT-3000to5500_MH-15to650 91200
+2 BulkGravitonToHHTo4QGluLTau_PT-3000to5500_MH-15to650 91200
+3 BulkGravitonToHHTo4QGluLTau_PT-3000to5500_MH-15to650 91200
+4 BulkGravitonToHHTo4QGluLTau_PT-3000to5500_MH-15to650 91200
+5 BulkGravitonToHHTo4QGluLTau_PT-3000to5500_MH-15to650 91200
+1 H3ToHpHmTo4Q_PT-3000to5500_MH-15to650 91300
+2 H3ToHpHmTo4Q_PT-3000to5500_MH-15to650 91300
+3 H3ToHpHmTo4Q_PT-3000to5500_MH-15to650 91300
+4 H3ToHpHmTo4Q_PT-3000to5500_MH-15to650 91300
+5 H3ToHpHmTo4Q_PT-3000to5500_MH-15to650 91300
+1 QCD_PT-4000toInf_TuneCP5_13p6TeV_pythia8 91400
+2 QCD_PT-4000toInf_TuneCP5_13p6TeV_pythia8 91400
+3 QCD_PT-4000toInf_TuneCP5_13p6TeV_pythia8 91400
+4 QCD_PT-4000toInf_TuneCP5_13p6TeV_pythia8 91400
+5 QCD_PT-4000toInf_TuneCP5_13p6TeV_pythia8 91400
+)

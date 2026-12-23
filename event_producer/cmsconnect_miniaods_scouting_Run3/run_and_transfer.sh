@@ -13,9 +13,9 @@
 
 sleep $(( ( RANDOM % 200 ) + 1 ))
 
-wget --tries=3 https://github.com/SWuchterl/event-producer/archive/refs/heads/dev/scoutingAK15.tar.gz
-tar xaf scoutingAK15.tar.gz
-mv event-producer-dev-scoutingAK15/event_producer/cmsconnect_miniaods_scouting_Run3/{inputs,fragments} .
+wget --tries=3 https://github.com/SWuchterl/event-producer/archive/refs/heads/dev/scoutingAK15_v3.tar.gz
+tar xaf scoutingAK15_v3.tar.gz
+mv event-producer-dev-scoutingAK15_v3/event_producer/cmsconnect_miniaods_scouting_Run3/{inputs,fragments} .
 # rsync -a /afs/cern.ch/user/c/coli/work/hww/hww-tagging-minis/event_producer/cmsconnect_miniaods_scouting_Run3/{inputs,fragments} . # test-only
 
 xrdcp root://eoscms.cern.ch//store/cmst3/group/vhcc/sfTuples/downloads/MG5_aMC_v2.9.18.tar.gz inputs/MG5_aMC_v2.9.18.tar.gz

@@ -1,0 +1,36 @@
+Universe   = vanilla
+Executable = run_and_transfer.sh
+
+NEVENT = 500
+NEVENTLUMIBLOCK = 25
+NTHREAD = 1
+EOSPATH = root://eoscms.cern.ch//store/group/cmst3/group/deepjet/ScoutingAK15/2024MiniAOD_v3_timingtest/$(PROCNAME)/MiniAODv6/miniv6_$(Cluster)-$(Process).root
+
+# timing test only; seed range 90001-90005 is not used by any production
+BEGINSEED = 90000
+
+Arguments = $(JOBNUM) $(NEVENT) $(NEVENTLUMIBLOCK) $(NTHREAD) $(PROCNAME) $(BEGINSEED) $(EOSPATH)
+
+MY.SingularityImage = "/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el8:x86_64"
+request_cpus = 1
+request_memory = 2000
+use_x509userproxy = true
++AccountingGroup = "group_u_CMST3.all"
+
++JobFlavour = "tomorrow"
+
+Log        = log_v3test/job.log_$(Cluster)
+Output     = log_v3test/job.out_$(Cluster)-$(Process)
+Error      = log_v3test/job.err_$(Cluster)-$(Process)
+
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT_OR_EVICT
+transfer_output_files   = dummy.cc
+
+Queue JOBNUM, PROCNAME from (
+1 BulkGravitonToHHTo4QGluLTau_MX-600to6000_MH-15to650
+2 BulkGravitonToHHTo4QGluLTau_MX-600to6000_MH-15to650_lowpt
+3 H3ToHpHmTo4Q_MX-600to6000_MH-15to650
+4 QCD_PT-300to470_TuneCP5_13p6TeV_pythia8
+5 QCD_PT-3200toInf_TuneCP5_13p6TeV_pythia8
+)
