@@ -1,0 +1,28 @@
+Universe   = vanilla
+Executable = run_and_transfer.sh
+
+JOBNUM = $(Process)
+NEVENT = 500
+NEVENTLUMIBLOCK = 5
+NTHREAD = 1
+EOSPATH = root://eoscms.cern.ch//store/group/cmst3/group/deepjet/ScoutingAK15/2024MiniAOD_v3/$(PROCNAME)/MiniAODv6/miniv6_$(Cluster)-$(Process).root
+
+# seed = (BEGINSEED + JOBNUM) * 100; submit with submit_v3.sh, which sets PROCNAME and BEGINSEED
+Arguments = $(JOBNUM) $(NEVENT) $(NEVENTLUMIBLOCK) $(NTHREAD) $(PROCNAME) $(BEGINSEED) $(EOSPATH)
+
+MY.SingularityImage = "/cvmfs/unpacked.cern.ch/registry.hub.docker.com/cmssw/el8:x86_64"
+request_cpus = 1
+request_memory = 2000
+use_x509userproxy = true
++AccountingGroup = "group_u_CMST3.all"
+
++JobFlavour = "testmatch"
+
+Log        = log_v3/job.log_$(Cluster)
+Output     = log_v3/job.out_$(Cluster)-$(Process)
+Error      = log_v3/job.err_$(Cluster)-$(Process)
+
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT_OR_EVICT
+transfer_output_files   = dummy.cc
+
