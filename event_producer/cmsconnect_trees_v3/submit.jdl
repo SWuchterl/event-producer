@@ -1,0 +1,22 @@
+# use submit.sh, which sets KIND, LIST and TAG
+Universe   = vanilla
+Executable = run_trees.sh
+Arguments  = "$(KIND) $(files) root://eoscms.cern.ch//store/group/cmst3/group/deepjet/ScoutingAK15/$(OUTDIR)$(TAG)/dnntuples/v10_ul_train/$(sample)/dnnTuples_$(Cluster)-$(Process).root $(opts)"
+
+MY.WantOS = "$(OS)"
+request_cpus = 1
+request_memory = 2000
+request_disk = 6000000
+use_x509userproxy = true
++AccountingGroup = "group_u_CMST3.all"
++JobFlavour = "tomorrow"
+
+Log    = log/job.log_$(Cluster)
+Output = log/job.out_$(Cluster)-$(Process)
+Error  = log/job.err_$(Cluster)-$(Process)
+
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files   = dummy.cc
+
+Queue sample, files, opts from $(LIST)
